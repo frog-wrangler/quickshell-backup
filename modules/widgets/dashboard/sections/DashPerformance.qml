@@ -29,8 +29,8 @@ Rectangle {
             Layout.fillHeight: true
             Layout.fillWidth: true
 
-            percent: SystemUsage.gpuPercent
-            text: "GPU: " + (SystemUsage.gpuPercent * 100).toFixed(1) + "%\n" + SystemUsage.gpuTemp.toFixed(1) + "°C"
+            percent: SystemUsage.storagePercent
+            text: "DISK: " + (SystemUsage.storagePercent * 100).toFixed(1) + "%\n" + SystemUsage.formatKB(SystemUsage.storageUsed)
         }
 
         Resource {
@@ -38,7 +38,6 @@ Rectangle {
             Layout.fillWidth: true
 
             readonly property string usedMem: SystemUsage.formatKB(SystemUsage.memUsed)
-            // readonly property string totalMem: SystemUsage.formatKB(SystemUsage.memTotal)
 
             percent: SystemUsage.memPercent
             text: "RAM: " + (SystemUsage.memPercent * 100).toFixed(1) + "%\n" + usedMem

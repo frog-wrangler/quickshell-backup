@@ -8,95 +8,82 @@ import qs.services
 import qs.utils
 import qs.modules.widgets.dashboard.sections
 
-Scope {
+PanelWindow {
     id: root
+    anchors.left: true
+    anchors.top: true
+    anchors.bottom: true
+    margins.top: Style.size.barSize + Style.spacing.small
+    margins.bottom: Style.spacing.small
+    margins.left: Style.spacing.small
 
-    HyprlandFocusGrab {
-        windows: [panel]
-        active: GlobalStates.dashboardOpen
-        onCleared: () => {
-            if (!active)
-                panel.hide();
-        }
+    function hide() {
+        GlobalStates.dashboardOpen = false;
     }
 
-    PanelWindow {
-        id: panel
-        anchors.left: true
-        anchors.top: true
-        anchors.bottom: true
-        margins.top: Style.size.barSize + Style.spacing.small
-        margins.bottom: Style.spacing.small
-        margins.left: Style.spacing.small
+    color: "transparent"
+    visible: GlobalStates.dashboardOpen
 
-        function hide() {
-            GlobalStates.dashboardOpen = false;
+    WlrLayershell.namespace: "dashboard"
+    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.layer: WlrLayer.Top
+
+    implicitWidth: dashContentLoader.implicitWidth
+
+    Loader {
+        id: dashContentLoader
+        anchors.fill: parent
+
+        active: GlobalStates.dashboardOpen
+        focus: GlobalStates.dashboardOpen
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_Escape) {
+                panel.hide();
+            }
         }
 
-        color: "transparent"
-        visible: GlobalStates.dashboardOpen
-
-        WlrLayershell.namespace: "dashboard"
-        exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: WlrLayer.Top
-
-        implicitWidth: dashContentLoader.implicitWidth
-
-        Loader {
-            id: dashContentLoader
+        sourceComponent: Rectangle {
+            id: background
             anchors.fill: parent
 
-            active: GlobalStates.dashboardOpen
-            focus: GlobalStates.dashboardOpen
-            Keys.onPressed: event => {
-                if (event.key === Qt.Key_Escape) {
-                    panel.hide();
+            color: Style.color.base.base
+            border.width: 2
+            border.color: Style.color.base.surface1
+
+            implicitWidth: Style.size.statusSize
+            radius: Style.rounding.normal
+
+            ColumnLayout {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: Style.spacing.extraLarge
+                spacing: Style.spacing.normal
+
+                DashBrightness {
+                    Layout.fillWidth: true
                 }
-            }
 
-            sourceComponent: Rectangle {
-                id: background
-                anchors.fill: parent
+                DashAudio {
+                    Layout.fillWidth: true
+                }
 
-                color: Style.color.base.base
-                border.width: 2
-                border.color: Style.color.base.surface1
+                DashMedia {
+                    Layout.fillWidth: true
+                }
 
-                implicitWidth: Style.size.statusSize
-                radius: Style.rounding.normal
+                DashCalendar {
+                    Layout.fillWidth: true
+                }
 
-                ColumnLayout {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: Style.spacing.extraLarge
-                    spacing: Style.spacing.normal
+                DashPerformance {
+                    Layout.fillWidth: true
+                }
 
-                    DashBrightness {
-                        Layout.fillWidth: true
-                    }
-
-                    DashAudio {
-                        Layout.fillWidth: true
-                    }
-
-                    DashMedia {
-                        Layout.fillWidth: true
-                    }
-
-                    DashCalendar {
-                        Layout.fillWidth: true
-                    }
-
-                    DashPerformance {
-                        Layout.fillWidth: true
-                    }
-
-                    Image {
-                        Layout.topMargin: -30
-                        Layout.alignment: Qt.AlignHCenter
-                        source: "root:/data/graphics/sillyguy.png"
-                    }
+                Image {
+                    Layout.topMargin: -30
+                    Layout.alignment: Qt.AlignHCenter
+                    source: "root:/data/graphics/sillyguy.png"
                 }
             }
         }
