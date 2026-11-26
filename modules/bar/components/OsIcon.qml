@@ -35,7 +35,7 @@ Item {
         color: Style.color.accent.current
         font.family: Style.font.family.mono
         font.pointSize: Style.font.size.large
-        text: "󰣇"
+        text: ""
     }
 
     MouseArea {

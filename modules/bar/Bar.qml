@@ -15,7 +15,7 @@ Variants {
 
         property var modelData
         screen: modelData
-        WlrLayershell.namespace: "top-bar"
+        WlrLayershell.namespace: "qs-top-bar"
 
         anchors {
             top: true
@@ -43,7 +43,7 @@ Variants {
             anchors.left: osIcon.left
             anchors.leftMargin: 33
 
-            screen: topPanel.screen
+            // screen: topPanel.screen
         }
 
         WindowDisplay {

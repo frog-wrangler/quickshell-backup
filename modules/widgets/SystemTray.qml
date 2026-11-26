@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import qs.config
@@ -12,15 +11,6 @@ import qs.utils
 
 Scope {
     id: root
-
-    HyprlandFocusGrab {
-        windows: [tray]
-        active: GlobalStates.systemTrayOpen
-        onCleared: () => {
-            if (!active)
-                GlobalStates.systemTrayOpen = false;
-        }
-    }
 
     PanelWindow {
         id: tray
@@ -37,9 +27,9 @@ Scope {
         color: "transparent"
         visible: GlobalStates.systemTrayOpen
 
-        WlrLayershell.namespace: "system-tray"
-        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.namespace: "qs-system-tray"
         WlrLayershell.layer: WlrLayer.Top
+        exclusionMode: ExclusionMode.Ignore
 
         implicitWidth: systemContentLoader.implicitWidth
         implicitHeight: systemContentLoader.implicitHeight

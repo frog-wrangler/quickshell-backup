@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Hyprland
 import Quickshell.Services.UPower
 import qs.config
 import qs.services
@@ -17,27 +16,9 @@ Scope {
         NotificationHandler.initialize();
     }
 
-    HyprlandFocusGrab {
-        windows: [menu]
-        active: GlobalStates.powerPanelOpen
-        onCleared: () => {
-            if (!active)
-                GlobalStates.powerPanelOpen = false;
-        }
-    }
-
     PowerPanel {
         id: menu
         visible: GlobalStates.powerPanelOpen
-    }
-
-    HyprlandFocusGrab {
-        windows: [panel]
-        active: GlobalStates.statusPanelOpen
-        onCleared: () => {
-            if (!active)
-                panel.hide();
-        }
     }
 
     PanelWindow {
@@ -56,9 +37,10 @@ Scope {
         color: "transparent"
         visible: GlobalStates.statusPanelOpen
 
-        WlrLayershell.namespace: "status-panel"
+        WlrLayershell.namespace: "qs-status-panel"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
         implicitWidth: statusContentLoader.implicitWidth
 

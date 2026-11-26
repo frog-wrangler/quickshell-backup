@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Hyprland
 import qs.config
 import qs.services
 import qs.utils
@@ -10,7 +9,9 @@ Item {
     implicitWidth: rowLayout.implicitWidth
     implicitHeight: Style.size.barSize
 
-    property string activeWindow: Hyprland.activeToplevel?.title ?? "Desktop"
+    // property string activeWindow: Hyprland.activeToplevel?.title ?? "Desktop"
+    // TODO: fix this shit
+    property string activeWindow: "Desktop"
 
     RowLayout {
         id: rowLayout
@@ -20,7 +21,9 @@ Item {
         MaterialIcon {
             size: Style.font.size.large
             color: Style.color.base.text
-            text: Icons.getAppCategoryIcon(Hyprland.activeToplevel?.lastIpcObject?.class, "computer")
+            // text: Icons.getAppCategoryIcon(Hyprland.activeToplevel?.lastIpcObject?.class, "computer")
+            // TODO: fix this
+            text: "computer"
         }
 
         StyledText {

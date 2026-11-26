@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.config
 import qs.services
@@ -24,9 +23,10 @@ PanelWindow {
     color: "transparent"
     visible: GlobalStates.dashboardOpen
 
-    WlrLayershell.namespace: "dashboard"
-    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.namespace: "qs-dashboard"
     WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    exclusionMode: ExclusionMode.Ignore
 
     implicitWidth: dashContentLoader.implicitWidth
 

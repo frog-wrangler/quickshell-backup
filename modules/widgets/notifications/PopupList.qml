@@ -14,7 +14,7 @@ PanelWindow {
     implicitWidth: 300
     implicitHeight: 80 * repeater.count
 
-    WlrLayershell.namespace: "notification-list"
+    WlrLayershell.namespace: "qs-notification-list"
     WlrLayershell.layer: WlrLayer.Top
     exclusionMode: ExclusionMode.Ignore
 

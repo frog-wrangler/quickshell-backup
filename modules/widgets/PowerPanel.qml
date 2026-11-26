@@ -11,9 +11,10 @@ PanelWindow {
     anchors.bottom: true
     color: "transparent"
 
-    WlrLayershell.namespace: "power-panel"
+    WlrLayershell.namespace: "qs-power-panel"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
     implicitWidth: background.implicitWidth
     implicitHeight: background.implicitHeight

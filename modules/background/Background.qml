@@ -12,7 +12,7 @@ Variants {
 
         property var modelData
         screen: modelData
-        WlrLayershell.namespace: "background"
+        WlrLayershell.namespace: "qs-background"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Background
 
