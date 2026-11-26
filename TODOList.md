@@ -14,6 +14,7 @@
 
 ## Settings
 
++ 24 hr clock
 + Clock color
 + Clock margins
 + Clock opacity
@@ -42,8 +43,6 @@
 + System info
 
 ## Notifications
-
-+ Fix them for Vesktop
 
 + `notify-send -a thunderbird -i firefox "What is Lorem Ipsum?" "Lorem Ipsum is simply dummy text of the printing and typesetting industry." --action=cancel="Cancel" --action=open="Open" --action=inline-reply="Reply" &`
 * Notification overlay

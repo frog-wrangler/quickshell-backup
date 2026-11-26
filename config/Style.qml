@@ -94,7 +94,7 @@ Singleton {
     }
 
     component FontFamily: QtObject {
-        readonly property string clock: "Outfit ExtraBold"
+        readonly property string clock: "Plus Jakarta Sans ExtraBold"
         readonly property string mono: "JetBrains Mono NF"
         readonly property string serif: "Liberation Serif"
         readonly property string icons: "Material Symbols Rounded"
@@ -116,4 +116,6 @@ Singleton {
         readonly property int large: 600
         readonly property int extraLarge: 1000
     }
+
+    // Component.onCompleted: console.log(Qt.fontFamilies());
 }
