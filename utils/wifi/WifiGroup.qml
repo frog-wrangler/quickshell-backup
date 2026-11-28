@@ -51,10 +51,22 @@ Item {
         width: height
     }
 
+    MaterialIcon {
+        id: connIcon
+        anchors.top: parent.top
+        anchors.right: parent.right
+
+        text: (root.network?.connected ? "check_circle" : (root.network?.known ? "bookmark" : ""))
+        color: Style.color.base.text
+        size: Style.font.size.large
+
+        height: Style.size.wifiGroupHeight + Style.spacing.extraSmall
+        width: height
+    }
+
     MouseArea {
         id: mouseArea
         anchors.fill: background
-        // enabled: !root.expanded
 
         hoverEnabled: true
         cursorShape: root.expanded ? Qt.ArrowCursor : Qt.PointingHandCursor
@@ -94,8 +106,7 @@ Item {
                 anchors.left: parent.left
                 anchors.top: networkName.bottom
                 color: Style.color.base.subtext
-                text: Wifi.securityTypeToString(root.network) +
-                        (root.network?.connected ? " | Connected" : (root.network?.known ? " | Saved" : ""))
+                text: Wifi.securityTypeToString(root.network)
             }
         }
 

@@ -11,6 +11,7 @@ Singleton {
     // ************************************************
     // Properties and property initialization & updating
     // ************************************************
+
     function init() {}
 
     property var devices: Networking.devices.values
@@ -41,86 +42,6 @@ Singleton {
     // ************************************************
     // Functions for external use
     // ************************************************
-    property var nmstate: wifiDevice?.nmState ?? -1
-    property var devMode: wifiDevice?.mode ?? -1
-
-    property string nmstateString: "TODO"
-    property string devModeString: ""
-
-    onDevModeChanged: {
-        devModeString = deviceModeToString();
-    }
-
-    function deviceModeToString() {
-        let mode = "";
-        switch (devMode) {
-            case WifiDeviceMode.Mesh:
-                mode = "Mesh";
-                break;
-            case WifiDeviceMode.Station:
-                mode = "Station";
-                break;
-            case WifiDeviceMode.AccessPoint:
-                mode = "AccessPoint";
-                break;
-            case WifiDeviceMode.Unknown:
-                mode = "Unknown";
-                break;
-            case WifiDeviceMode.AdHoc:
-                mode = "AdHoc";
-                break;
-        }
-        return mode;
-    }
-
-    function nmConnectionStateReasonToString(network: WifiNetwork): string {
-        let reason = "";
-        switch (network?.nmReason ?? -1) {
-            case NMConnectionStateReason.DependencyFailed:
-                reason = "DependencyFailed";
-                break;
-            case NMConnectionStateReason.DeviceRealizeFailed:
-                reason = "DeviceRealizeFailed";
-                break;
-            case NMConnectionStateReason.DeviceDisconnected:
-                reason = "DeviceDisconnected";
-                break;
-            case NMConnectionStateReason.IpConfigInvalid:
-                reason = "IpConfigInvalid";
-                break;
-            case NMConnectionStateReason.ServiceStartTimeout:
-                reason = "ServiceStartTimeout";
-                break;
-            case NMConnectionStateReason.None:
-                reason = "None";
-                break;
-            case NMConnectionStateReason.ServiceStartFailed:
-                reason = "ServiceStartFailed";
-                break;
-            case NMConnectionStateReason.NoSecrets:
-                reason = "NoSecrets";
-                break;
-            case NMConnectionStateReason.UserDisconnected:
-                reason = "UserDisconnected";
-                break;
-            case NMConnectionStateReason.ServiceStopped:
-                reason = "ServiceStopped";
-                break;
-            case NMConnectionStateReason.Unknown:
-                reason = "Unknown";
-                break;
-            case NMConnectionStateReason.ConnectTimeout:
-                reason = "ConnectTimeout";
-                break;
-            case NMConnectionStateReason.LoginFailed:
-                reason = "LoginFailed";
-                break;
-            case NMConnectionStateReason.ConnectionRemoved:
-                reason = "ConnectionRemoved";
-                break;
-        }
-        return reason;
-    }
 
     function securityTypeToString(network: WifiNetwork): string {
         let type = "";

@@ -38,7 +38,7 @@ ListView {
 
         StyledText {
             anchors.centerIn: parent
-            text: `${Wifi.networks?.values.length} networks | ${Wifi.nmstateString} | ${Wifi.devModeString}`
+            text: `${Wifi.networks?.values.length} networks`
         }
     }
 }
