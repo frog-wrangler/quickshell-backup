@@ -13,7 +13,7 @@ Item {
         id: timeText
 
         anchors.centerIn: parent
-        text: Time.format("hh:mm")
+        text: Time.format("hh:mm ap").slice(0, 5)
         color: Settings.map.clockColor
         font.family: Style.font.family.clock
         font.pointSize: Style.font.size.huge
