@@ -9,7 +9,7 @@ Item {
     implicitHeight: background.implicitHeight
 
     required property WifiNetwork network
-    readonly property string ssid: network?.name
+    readonly property string ssid: network?.name ?? "Undefined"
     readonly property bool connected: network?.state == ConnectionState.Connected
 
     property bool expanded: false

@@ -20,6 +20,7 @@
 + Clock opacity
 + Clock position
 + Lockscreen clock position
++ Clock background for contrast
 
 + Idle lock time
 + Idle dim time
