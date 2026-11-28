@@ -4,7 +4,7 @@ Requires fonts:
 
 * `Material Symbols Rounded`
 * `JetBrains Mono NF`
-* `Outfit`
+* `Plus Jakarta Sans`
 
 Heavily inspired / taken from:
 

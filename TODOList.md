@@ -1,16 +1,11 @@
 
 # TODO
 
-+ Fix dashboard system usage to use all measured stats + measure gpu usage & temp
-+ Look into bluetooth sometimes not connecting to earbuds (print errors maybe)
-+ Lock screen only on one screen
++ Make lock screen only on one screen
 + "No Bluetooth / Bluetooth disabled" instead of listing known devices
-+ Connected network at top of networks tab
 + Audio and brightness OSD's
 + Analog clock
 + Weather service? Perhaps on left panel or wallpaper
-+ Move notification backend to json adapter
-+ Fix wifi backend
 
 ## Settings
 
