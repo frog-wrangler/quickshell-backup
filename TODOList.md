@@ -1,8 +1,9 @@
 
 # TODO
 
-+ Make lock screen only on one screen
-+ "No Bluetooth / Bluetooth disabled" instead of listing known devices
++ Fix Workspaces
++ Fix active window display
++ Fix/Remove gpu temp/usage in script
 + Audio and brightness OSD's
 + Analog clock
 
@@ -42,6 +43,8 @@
 
 + `notify-send -a thunderbird -i firefox "What is Lorem Ipsum?" "Lorem Ipsum is simply dummy text of the printing and typesetting industry." --action=cancel="Cancel" --action=open="Open" --action=inline-reply="Reply" &`
 * Notification overlay
+* Add actions
+* Timestamps
 
 ## Finishing Touches
 
