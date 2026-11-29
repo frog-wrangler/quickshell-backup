@@ -8,9 +8,6 @@ static unsigned long cpu_idle;
 static unsigned long cpu_total;
 static long cpu_temp;
 
-static unsigned gpu_perc; // TODO
-static long gpu_temp; // TODO
-
 static unsigned long mem_used;
 static unsigned long mem_total;
 static unsigned mem_perc;
@@ -127,8 +124,6 @@ void print_info()
         "%lu\n"
         "%lu\n"
         "%ld\n"
-        "%u\n"
-        "%ld\n"
         "%lu\n"
         "%lu\n"
         "%u\n"
@@ -141,9 +136,6 @@ void print_info()
         cpu_idle,
         cpu_total,
         cpu_temp,
-
-        gpu_perc,
-        gpu_temp,
 
         mem_used,
         mem_total,
@@ -161,9 +153,6 @@ void print_info()
     //     "Cpu Idle\n"
     //     "Cpu Total\n"
     //     "Cpu Temperature (mC)\n"
-    //
-    //     "Gpu Percent\n"
-    //     "Gpu Temperature (mC)\n"
     //
     //     "Memory Used (kB)\n"
     //     "Memory Total (kB)\n"

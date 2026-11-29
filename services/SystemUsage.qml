@@ -15,9 +15,6 @@ Singleton {
     property real cpuPercent
     property real cpuTemp
 
-    property real gpuPercent
-    property real gpuTemp
-
     property int memUsed
     property int memTotal
     property real memPercent 
@@ -71,19 +68,16 @@ Singleton {
                 lastCpuTotal = values[1];
                 cpuTemp = values[2] / 1000.0;
 
-                gpuPercent = values[3] / 1000.0;
-                gpuTemp = values[4] / 1000.0;
+                memUsed = values[3];
+                memTotal = values[4];
+                memPercent = values[5] / 1000.0;
 
-                memUsed = values[5];
-                memTotal = values[6];
-                memPercent = values[7] / 1000.0;
-
-                diskId = values[8];
-                kbRead = values[9];
-                kbWritten = values[10];
-                storageUsed = values[11];
-                storageTotal = values[12];
-                storagePercent = values[13] / 1000.0;
+                diskId = values[6];
+                kbRead = values[7];
+                kbWritten = values[8];
+                storageUsed = values[9];
+                storageTotal = values[10];
+                storagePercent = values[11] / 1000.0;
             }
         }
     }

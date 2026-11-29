@@ -3,9 +3,7 @@
 
 + Fix Workspaces
 + Fix active window display
-+ Fix/Remove gpu temp/usage in script
 + Audio and brightness OSD's
-+ Analog clock
 
 ## Settings
 
