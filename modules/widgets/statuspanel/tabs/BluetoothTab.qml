@@ -4,8 +4,9 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell.Bluetooth
 import qs.utils.bluetooth
-import qs.utils
 import qs.config
+import qs.services
+import qs.utils
 
 Item {
     id: root
@@ -19,13 +20,33 @@ Item {
 
         spacing: Style.spacing.extraSmall
 
-        model: root.bAdapter?.devices
+        model: GlobalStates.bluetoothActive ? root.bAdapter?.devices : []
         delegate: BluetoothItem {
             anchors.left: parent?.left
             anchors.right: parent?.right
 
             required property var modelData
             device: modelData
+        }
+
+        headerPositioning: ListView.OverlayHeader
+        header: Rectangle {
+            visible: GlobalStates.bluetoothActive == false
+            anchors.left: parent?.left
+            anchors.right: parent?.right
+            implicitHeight: visible ? Style.size.noBluetoothHeight : 0
+
+            color: Style.color.base.surface0
+            radius: Style.rounding.small
+
+            StyledText {
+                anchors.centerIn: parent
+                horizontalAlignment: Text.AlignHCenter
+
+                text: Style.noBluetoothText
+                color: Style.color.base.subtext
+                font.pointSize: Style.font.size.normal
+            }
         }
 
         footerPositioning: ListView.OverlayFooter

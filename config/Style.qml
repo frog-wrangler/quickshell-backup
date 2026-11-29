@@ -16,6 +16,7 @@ Singleton {
     readonly property string unlockStartMessage: "Unlock Attempt Started"
     readonly property string fingerprintFailure: "Fingerprint Failed"
     readonly property string noNotificationText: "No Notifications"
+    readonly property string noBluetoothText: "Bluetooth Disabled"
 
     component Color: QtObject {
         readonly property ColorBase base: ColorBase {}
@@ -72,6 +73,7 @@ Singleton {
         readonly property int passwordBoxHeight: 44
         readonly property int statusPanelTabFooter: 40
         readonly property int noNotificationHeight: 80
+        readonly property int noBluetoothHeight: 80
         readonly property int statusPanelTabBarHeight: 50
         readonly property int systemTrayItem: 30
         readonly property int bluetoothItemMinSize: 40

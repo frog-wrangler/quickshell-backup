@@ -5,7 +5,6 @@
 + "No Bluetooth / Bluetooth disabled" instead of listing known devices
 + Audio and brightness OSD's
 + Analog clock
-+ Weather service? Perhaps on left panel or wallpaper
 
 ## Settings
 
@@ -23,6 +22,7 @@
 + System usage refresh time
 
 + Random wallpaper
++ Day/Night Wallpapers
 
 + Make left sidebar an overlap thing not exclusive area
 + Analog clock on background
