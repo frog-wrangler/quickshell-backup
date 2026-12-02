@@ -68,10 +68,6 @@ PanelWindow {
                     Layout.fillWidth: true
                 }
 
-                DashMedia {
-                    Layout.fillWidth: true
-                }
-
                 DashCalendar {
                     Layout.fillWidth: true
                 }
